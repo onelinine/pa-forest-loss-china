@@ -88,7 +88,7 @@ so each one can be re-extracted without contacting the authors.
 | Hansen Global Forest Change v1.12 | annual loss, year-2000 tree cover | `UMD/hansen/global_forest_change_2024_v1_12` |
 | Sims et al. forest-loss drivers v1.2 | dominant driver of each loss pixel | `doi:10.5281/zenodo.15366671` |
 | 21 environmental and socioeconomic predictors | XGBoost / SHAP | GEE asset IDs in Table S1 |
-| Nature-reserve boundaries (1,028 reserves) | treatment definition | see `docs/DATA_SOURCES.md` |
+| Nature-reserve boundaries (1,028 reserves) | treatment definition | Zenodo, `doi:10.5281/zenodo.14875797` (CC BY 4.0) |
 | Standard Map of China GS(2024)0650 | map outlines only | see `docs/DATA_SOURCES.md` |
 
 ---

@@ -82,8 +82,8 @@ PROVINCE_PA_SPLIT_CSV = (
 # ─────────────────────────────────────────────────────────────────────
 VECTOR_DIR = DATA_ROOT / "vector"
 
-#: boundaries of the 1,028 nature reserves. NOT redistributed with this repo;
-#: see docs/DATA_SOURCES.md for provenance and how to obtain it.
+#: boundaries of the 1,028 nature reserves. Archived at Zenodo under
+#: doi:10.5281/zenodo.14875797 (CC BY 4.0); download and extract there.
 PA_SHP = VECTOR_DIR / "保护区.shp"
 
 #: province polygons.

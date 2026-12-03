@@ -55,33 +55,39 @@ Status: `cite`. Formal citations for these are in
 
 ---
 
-## 2. Nature-reserve boundaries — **restricted**
+## 2. Nature-reserve boundaries — **archived upstream, cited not re-uploaded**
 
 | Item | Value |
 |---|---|
-| Dataset | List and vector boundaries of nature reserves in China (2020 edition) |
-| Content | 1,028 reserves used in this study; attribute table with name, protection level, type, area, establishment year |
-| Upstream source | China Nature Reserve Specimen Resource Sharing Platform (中国自然保护区标本资源共享平台) |
-| Local copy | `保护区.shp` + `全国保护区数据.xlsx`, distributed with a README stating an open licence |
-| Status | **`restricted` — not redistributed here** |
+| Dataset | List and Vector Boundaries of Nature Reserves in China |
+| Content | reserve list with 13 indicators (name, protection level, type, area, establishment year, province, department, …) plus vector boundaries; 1,028 reserves used in this study |
+| Creator | China Nature Reserve Specimen Resource Sharing Platform |
+| Archive | Zenodo, published 2024-09-06, v1 |
+| DOI | **10.5281/zenodo.14875797** |
+| Licence | **CC BY 4.0** |
+| Local copy | `保护区.shp` + `全国保护区数据.xlsx` |
+| Status | `cite` — already archived at a citable DOI, not re-uploaded |
 
-**Why restricted.** The distributor's README refers to a `LICENSE` file that is not
-actually present in the distributed archive, so the redistribution terms cannot be
-established from the files we hold. The authors decided not to republish the boundaries
-or any derivative of their geometry.
+**Why we do not re-upload it.** The dataset is already deposited on Zenodo under a DOI
+and a CC BY 4.0 licence, so AGU's requirement is met by citing it. Re-uploading a CC BY
+4.0 third-party dataset into our own record would create a duplicate archive that could
+drift from the source. We cite it instead, which is what the licence and AGU both
+prescribe. The attribution requirement of CC BY 4.0 is satisfied by citing the record.
 
-**What readers get instead.** Nothing boundary-derived is required. The archived
-pixel-year table already carries, for every 1 km pixel, its `zone_id` (reserve interior
-or one of the twelve 5 km rings), its `pa_inside_vec` flag, and its `pa_dist_km_vec`
-distance to the nearest boundary. Every statistical result in the paper — Figures 1–6,
-Table 1, all supplementary figures — can therefore be reproduced from the archived table
-plus the public upstream datasets, with no access to the boundary file at all.
+Note for the record: the copy distributed inside the `.rar` archive contains a `README.md`
+that refers to a `LICENSE` file. That file is present in the Zenodo record but was not in
+our local extraction; the licence terms above come from the Zenodo record itself.
 
-Only re-running step 1 (the zone raster itself) needs the original boundaries.
+**Reproducing from the archived data.** The pixel-year table already carries, for every
+1 km pixel, its `zone_id` (reserve interior or one of the twelve 5 km rings), its
+`pa_inside_vec` flag, and its `pa_dist_km_vec` distance to the nearest boundary. Every
+statistical result in the paper — Figures 1–6, Table 1, all supplementary figures — can
+therefore be reproduced from the archived table plus the public upstream datasets.
 
-**To reproduce step 1.** Obtain the boundary file from the platform above (or the
-current edition of the national nature-reserve inventory) and point `PA_SHP` in
-`config.py` at it.
+Only re-running step 1 (building the zone raster) needs the boundary file itself.
+
+**To reproduce step 1.** Download the dataset from `doi:10.5281/zenodo.14875797`, and
+point `PA_SHP` in `config.py` at the extracted `保护区.shp`.
 
 ---
 
