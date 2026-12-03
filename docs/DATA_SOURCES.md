@@ -107,6 +107,20 @@ Used only to draw figure outlines. Download from the Standard Map Service and pl
 files in `data/vector/GS2024_0650/` (`省.shp`, `海上陆地国界线.shp`, `九段线（独）.shp`,
 `未定国界.shp`) to regenerate the maps.
 
+### 3.1 `省面.shp` — provenance to be confirmed
+
+`config.py` exposes `PROVINCE_SHP = data/vector/省面.shp`, used by step 7 to attach
+province attributes to the pixel-year table and by the Figure 1 pipeline. **Its
+provenance is not yet documented and must be confirmed before the Data Availability
+Statement is finalised.** The open question is whether it is the province layer from
+GS(2024)0650 or an independent administrative-boundary product.
+
+If it is the standard-map layer, it inherits the same non-redistribution condition and
+the Statement must describe the official access route instead of a download link. If it
+is an independent product, cite that provider. Either way the archived analysis table
+already carries the resulting `province` attribute, so no published result depends on
+redistributing the file.
+
 ---
 
 ## 4. Data generated in this study — **archived**

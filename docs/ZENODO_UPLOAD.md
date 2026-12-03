@@ -60,7 +60,7 @@ already carries `zone_id`, `pa_inside_vec` and `pa_dist_km_vec` for every pixel.
 > tables, matched samples and XGBoost models
 
 **Authors**
-> Li, Ye; Gong, Mimi; Qu, Shen; She, Yunlei; Zhang, Meng; Wang, Guoqiang; Wang, Qiao
+> Li, Ye; Gong, Mimi; She, Yunlei; Qu, Shen; Zhang, Meng; Wang, Guoqiang; Wang, Qiao
 
 **Description**
 > Pixel-year data underlying "Forest loss is lower inside China's protected areas, but
@@ -84,6 +84,19 @@ already carries `zone_id`, `pa_inside_vec` and `pa_dist_km_vec` for every pixel.
 **Keywords**
 > protected areas; forest loss; leakage; spillover; logging; wildfire; China; Google
 > Earth Engine; matching; XGBoost; SHAP
+
+**Licensing note — paste into the Description or the "Additional notes" field**
+
+> The CC BY 4.0 licence covers the authors' own derived products: the zone assignment,
+> the matched samples, the trained models, the SHAP summaries and the figure source
+> tables. Individual pixel-level columns are derived from third-party datasets that
+> remain governed by their providers' terms — Hansen Global Forest Change (public),
+> Sims et al. (CC BY 4.0), GRIP4, MODIS (public), WorldPop (CC BY 4.0), ORNL LandScan
+> (subject to ORNL/UT-Battelle terms of use), DMSP-OLS and VIIRS night lights (NOAA,
+> public domain), the Malaria Atlas Project accessibility map (CC BY 4.0), the China
+> Forest Above-Ground Biomass Time-Series Dataset (cite the provider) and SRTM (public
+> domain). Reuse of those columns should follow the original providers' terms; this
+> record does not relicense them.
 
 **Related identifiers**
 > is supplemented by — software record DOI (fill after Record 2)
@@ -120,24 +133,42 @@ The two statements should read:
 > **Data Availability Statement.** The study-specific derived data and analytical
 > outputs, including the pixel-year analysis tables, matched samples, trained XGBoost
 > model files, SHAP summaries, and source data underlying the figures and tables, are
-> archived at Zenodo (DOI) under a CC BY 4.0 licence. Annual forest loss and year-2000
-> tree cover were obtained from the Hansen Global Forest Change product v1.12
-> (Hansen et al., 2013), available through Google Earth Engine as
+> archived at Zenodo (DOI) under a CC BY 4.0 licence for the authors' own derived
+> products; variables derived from third-party datasets remain subject to the terms of
+> their respective providers.
+>
+> Annual forest loss and year-2000 tree cover were obtained from the Hansen Global Forest
+> Change product v1.12 (Hansen et al., 2013), available through Google Earth Engine as
 > `UMD/hansen/global_forest_change_2024_v1_12`. Dominant drivers of forest loss were
 > obtained from Sims et al. (2025), version 1.2 (https://doi.org/10.5281/zenodo.15366671),
 > available through Google Earth Engine as
 > `projects/landandcarbon/assets/wri_gdm_drivers_forest_loss_1km/v1_2_2001_2024`.
 > Nature-reserve boundaries were obtained from the China Nature Reserve Specimen
 > Resource Sharing Platform (2024), archived at Zenodo
-> (https://doi.org/10.5281/zenodo.14875797). The 21 predictor variables, their native
-> spatial resolutions and corresponding Google Earth Engine asset identifiers are
-> documented in Supporting Information Table S1. The original sources of all predictor
-> variables are cited in the reference list.
+> (https://doi.org/10.5281/zenodo.14875797).
+>
+> The 21 predictor variables were compiled from the following sources: road proximity
+> from the GRIP4 global roads dataset (Meijer et al., 2018); cropland proximity from the
+> MODIS MCD12Q1 land-cover product (Friedl & Sulla-Menashe, 2022); travel time to cities
+> from the Malaria Atlas Project accessibility map (Weiss et al., 2018); residential
+> population from WorldPop (Tatem, 2017) and daytime population density from ORNL
+> LandScan (Rose et al., 2024); nighttime lights from DMSP-OLS and VIIRS (Elvidge et al.,
+> 2017), distributed by the NOAA National Centers for Environmental Information;
+> land-surface temperature from MODIS MOD11A2 (Wan et al., 2015); actual and potential
+> evapotranspiration from MODIS MOD16A2GF and MOD16A2 (Running et al., 2021); vegetation
+> indices from MODIS MOD13A3 (Didan, 2015); above-ground biomass from the China Forest
+> Above-Ground Biomass Time-Series Dataset (Cai et al., 2024); and elevation, slope and
+> aspect from SRTMGL1 v3 (Farr et al., 2007). The native spatial resolution and Google
+> Earth Engine asset identifier for each variable are documented in Supporting
+> Information Table S1.
+>
+> Province boundaries used to assign administrative attributes and to draw Figure 1 were
+> obtained from **[TO CONFIRM — source of 省面.shp]**.
 >
 > **Software Availability Statement.** The complete analysis code for this study,
 > including scripts for Google Earth Engine data export, feature engineering, spatial
 > analysis, statistical matching, XGBoost model training, SHAP interpretation and figure
 > generation, is archived at Zenodo (DOI) under the MIT License and developed openly at
-> `https://github.com/onelinine/pa-forest-loss-china`. The analyses used Python 3.12 with the
-> earthengine-api, pandas, geopandas, scikit-learn, xgboost, shap and matplotlib. Exact
-> package versions are recorded in `requirements-lock.txt` in the repository.
+> `https://github.com/onelinine/pa-forest-loss-china`. The analyses used Python 3.12 with
+> the earthengine-api, pandas, geopandas, scikit-learn, xgboost, shap and matplotlib.
+> Exact package versions are recorded in `requirements-lock.txt` in the repository.

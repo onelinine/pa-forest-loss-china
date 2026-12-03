@@ -35,10 +35,10 @@ authors:
     given-names: Ye
   - family-names: Gong
     given-names: Mimi
-  - family-names: Qu
-    given-names: Shen
   - family-names: She
     given-names: Yunlei
+  - family-names: Qu
+    given-names: Shen
   - family-names: Zhang
     given-names: Meng
   - family-names: Wang
@@ -55,10 +55,10 @@ preferred-citation:
       given-names: Ye
     - family-names: Gong
       given-names: Mimi
-    - family-names: Qu
-      given-names: Shen
     - family-names: She
       given-names: Yunlei
+    - family-names: Qu
+      given-names: Shen
     - family-names: Zhang
       given-names: Meng
     - family-names: Wang
