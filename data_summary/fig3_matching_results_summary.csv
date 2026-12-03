@@ -1,0 +1,4 @@
+﻿Method,N treated units,ATT (‰),CI lower (‰),CI upper (‰),p-value,Balanced covariates
+Unmatched,135113,-1.7766000032424927,-1.8036999702453613,-1.749400019645691,—,2 out of 21
+CEM,2326,-1.0372,-1.4411,-0.6569,0.0,16 out of 21
+PSM,121100,-0.5669999718666077,-0.605,-0.529,0.0,21 out of 21

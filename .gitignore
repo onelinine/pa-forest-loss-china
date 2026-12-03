@@ -1,0 +1,30 @@
+# ── local configuration ──────────────────────────────────────────────
+config.py
+
+# ── data: never committed; archived on Zenodo ────────────────────────
+data/
+out/
+*.parquet
+*.tif
+*.tiff
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.kmz
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ── editors / OS ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,47 @@
+feature,mean_abs_shap_core,rank_core,nice_name,driver
+lst_day_mean_lt_mean,0.5208,1,LST day,Logging
+elevation,0.3738,2,Elevation,Logging
+province_id,0.2268,3,Province (fixed effect),Logging
+pet_sum_lt_mean,0.2236,4,PET sum,Logging
+lst_night_mean_lt_mean,0.2146,5,LST night,Logging
+slope,0.2129,6,Slope,Logging
+ndvi_mean_lt_mean,0.2084,7,NDVI,Logging
+treecover2000,0.1725,8,Tree cover (2000),Logging
+agb_mean_lt_mean,0.1645,9,Aboveground biomass,Logging
+evi_mean_lt_mean,0.1558,10,EVI,Logging
+population_lt_mean,0.1426,11,Pop. density,Logging
+dist_to_cropland_km,0.1372,12,Distance to cropland,Logging
+lst_diurnal_range_lt_mean,0.1350,13,LST diurnal range,Logging
+water_deficit_lt_mean,0.1321,14,Water deficit,Logging
+travel_time_min,0.1282,15,Travel time,Logging
+nightlight_lt_mean,0.1142,16,Nightlight,Logging
+dist_to_road_km,0.1084,17,Distance to road,Logging
+et_sum_lt_mean,0.0992,18,ET sum,Logging
+population_land_lt_mean,0.0801,19,Pop. (land-masked),Logging
+aspect_sin,0.0781,20,Aspect (sin),Logging
+et_pet_ratio_lt_mean,0.0760,21,ET / PET ratio,Logging
+elev_bin_code,0.0749,22,Elev. bin (fixed effect),Logging
+aspect_cos,0.0326,23,Aspect (cos),Logging
+agb_mean_lt_mean,0.8430,1,Aboveground biomass,Wildfire
+evi_mean_lt_mean,0.6808,2,EVI,Wildfire
+ndvi_mean_lt_mean,0.4981,3,NDVI,Wildfire
+lst_day_mean_lt_mean,0.4222,4,LST day,Wildfire
+et_sum_lt_mean,0.3871,5,ET sum,Wildfire
+treecover2000,0.3862,6,Tree cover (2000),Wildfire
+nightlight_lt_mean,0.3818,7,Nightlight,Wildfire
+elevation,0.3799,8,Elevation,Wildfire
+lst_night_mean_lt_mean,0.3563,9,LST night,Wildfire
+population_lt_mean,0.2946,10,Pop. density,Wildfire
+dist_to_road_km,0.2695,11,Distance to road,Wildfire
+lst_diurnal_range_lt_mean,0.2609,12,LST diurnal range,Wildfire
+pet_sum_lt_mean,0.2486,13,PET sum,Wildfire
+et_pet_ratio_lt_mean,0.2422,14,ET / PET ratio,Wildfire
+travel_time_min,0.2229,15,Travel time,Wildfire
+dist_to_cropland_km,0.2110,16,Distance to cropland,Wildfire
+water_deficit_lt_mean,0.1986,17,Water deficit,Wildfire
+province_id,0.1929,18,Province (fixed effect),Wildfire
+slope,0.1706,19,Slope,Wildfire
+population_land_lt_mean,0.1430,20,Pop. (land-masked),Wildfire
+aspect_sin,0.1188,21,Aspect (sin),Wildfire
+aspect_cos,0.0659,22,Aspect (cos),Wildfire
+elev_bin_code,0.0307,23,Elev. bin (fixed effect),Wildfire
