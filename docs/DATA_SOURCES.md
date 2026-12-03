@@ -141,13 +141,33 @@ published result depends on redistributing the boundary file.
 
 | Product | Content | Size |
 |---|---|---|
-| `ml_features_final_20260414_103528.parquet` | 41.6 M pixel-years × 61 columns | 4.8 GB |
-| `ml_features_final_with_province_pa_methodA_*.parquet` | same, + province / reserve attributes and per-pixel zone assignment (69 columns) — main analysis table | 5.1 GB |
+| `ml_features_final_with_province_pa_methodA_*.parquet` | 41.6 M pixel-years × 69 columns — main analysis table with province / reserve attributes and per-pixel zone assignment | 5.0 GB |
 | `matched_sample_PSM.parquet`, `matched_sample_CEM.parquet` | matched samples behind Figure 3 and Table 1 | 30 MB |
 | `xgb_dirC_v45113_pa_strat_*/` | six trained XGBoost classifiers on disk (All / InsidePA / OutsidePA × logging / wildfire). Figures 5–6 use the four InsidePA/OutsidePA classifiers; the pooled `All` pair is retained but not reported in the paper. Metrics and SHAP summaries included | 454 MB |
 | `data_summary/*.csv` | every number plotted in Figures 1–6 | < 100 KB |
 
 Archived on Zenodo: **DOI _to be assigned_**.
+
+### 4.1 The 61-column feature table is not deposited
+
+The intermediate table `ml_features_final_20260414_103528.parquet` (41.6 M pixel-years ×
+61 columns, 4.7 GB) is **deliberately not deposited**. It is not an independent product:
+the archived main analysis table is that same table with province and reserve attributes
+and the per-pixel zone assignment appended, so every one of the 61 columns is present in
+the 69-column archive. The 61-column table can be recovered exactly by dropping the eight
+added columns:
+
+```
+province, pa_name, pa_level, pa_type, pa_area_km2,
+pa_establish_year, pa_inside_vec, pa_dist_km_vec
+```
+
+(the exact list is the columns tagged "Added" in `docs/variable_dictionary.md`).
+
+Depositing both would duplicate 4.7 GB without adding a single value, and at the
+authors' outbound bandwidth it would have delayed public release by roughly a day.
+This is a deliberate storage decision, not an omission: nothing is lost that the archive
+does not already contain.
 
 ---
 

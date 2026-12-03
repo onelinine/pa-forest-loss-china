@@ -29,9 +29,9 @@ REPO = Path(__file__).resolve().parents[1]
 #: (source, destination-inside-record, description)
 #: source paths are relative to --data-root unless they start with "repo:"
 DATASET_FILES = [
-    ("feature_engineering_20260414_103528/ml_features_final_20260414_103528.parquet",
-     "tables/ml_features_final_20260414_103528.parquet",
-     "Pixel-year feature table, 41,646,936 rows x 61 columns. Input to Figures 2 and 4."),
+    # The 61-column feature table is NOT deposited: every column is already present in
+    # the 69-column main table below, which is it plus eight province/reserve/zone
+    # columns. See docs/DATA_SOURCES.md 4.1.
     ("feature_engineering_20260414_103528/ml_features_final_with_province_pa_methodA_20260420_220215.parquet",
      "tables/ml_features_final_with_province_pa_methodA.parquet",
      "Main analysis table, 41,646,936 rows x 69 columns. Adds province and reserve "
