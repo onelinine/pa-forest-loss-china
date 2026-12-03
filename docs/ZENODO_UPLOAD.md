@@ -117,14 +117,27 @@ upload that instead — but the integration is strongly preferred.
 
 The two statements should read:
 
-> **Data Availability Statement.** The pixel-year analysis tables, matched samples,
-> XGBoost models and summary tables generated in this study are archived at Zenodo
-> (DOI). Annual forest loss and year-2000 tree cover are from Hansen et al. [2013]
-> (Google Earth Engine asset `UMD/hansen/global_forest_change_2024_v1_12`); dominant
-> loss drivers are from Sims et al. [2025] (DOI). Nature-reserve boundaries are from the
-> China Nature Reserve Specimen Resource Sharing Platform (2024), archived at Zenodo
-> under doi:10.5281/zenodo.14875797. The 21 predictor variables and their Google Earth
-> Engine asset identifiers are documented in Supporting Information Table S1.
+> **Data Availability Statement.** The study-specific derived data and analytical
+> outputs, including the pixel-year analysis tables, matched samples, trained XGBoost
+> model files, SHAP summaries, and source data underlying the figures and tables, are
+> archived at Zenodo (DOI) under a CC BY 4.0 licence. Annual forest loss and year-2000
+> tree cover were obtained from the Hansen Global Forest Change product v1.12
+> (Hansen et al., 2013), available through Google Earth Engine as
+> `UMD/hansen/global_forest_change_2024_v1_12`. Dominant drivers of forest loss were
+> obtained from Sims et al. (2025), version 1.2 (https://doi.org/10.5281/zenodo.15366671),
+> available through Google Earth Engine as
+> `projects/landandcarbon/assets/wri_gdm_drivers_forest_loss_1km/v1_2_2001_2024`.
+> Nature-reserve boundaries were obtained from the China Nature Reserve Specimen
+> Resource Sharing Platform (2024), archived at Zenodo
+> (https://doi.org/10.5281/zenodo.14875797). The 21 predictor variables, their native
+> spatial resolutions and corresponding Google Earth Engine asset identifiers are
+> documented in Supporting Information Table S1. The original sources of all predictor
+> variables are cited in the reference list.
 >
-> **Software Availability Statement.** The analysis code is archived at Zenodo
-> (DOI) and maintained at github.com/&lt;org&gt;/pa-forest-loss-china (MIT licence).
+> **Software Availability Statement.** The complete analysis code for this study,
+> including scripts for Google Earth Engine data export, feature engineering, spatial
+> analysis, statistical matching, XGBoost model training, SHAP interpretation and figure
+> generation, is archived at Zenodo (DOI) under the MIT License and developed openly at
+> `https://github.com/<org>/pa-forest-loss-china`. The analyses used Python 3.12 with the
+> earthengine-api, pandas, geopandas, scikit-learn, xgboost, shap and matplotlib. Exact
+> package versions are recorded in `requirements-lock.txt` in the repository.
