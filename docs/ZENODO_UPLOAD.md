@@ -163,7 +163,10 @@ The two statements should read:
 > Information Table S1.
 >
 > Province boundaries used to assign administrative attributes and to draw Figure 1 were
-> obtained from **[TO CONFIRM — source of 省面.shp]**.
+> obtained from the national administrative-division vector data for provinces,
+> prefecture-level cities and counties published through the National Platform for Common
+> Geospatial Information Services (Tianditu) under map approval number GS(2024)0650; the
+> file carries cartographic approval conditions and is not redistributed here.
 >
 > **Software Availability Statement.** The complete analysis code for this study,
 > including scripts for Google Earth Engine data export, feature engineering, spatial

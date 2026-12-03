@@ -87,7 +87,9 @@ VECTOR_DIR = DATA_ROOT / "vector"
 #: doi:10.5281/zenodo.14875797 (CC BY 4.0); download and extract there.
 PA_SHP = VECTOR_DIR / "保护区.shp"
 
-#: province polygons.
+#: province / city / county administrative-division polygons, map approval number
+#: GS(2024)0650 (Tianditu, Ministry of Natural Resources). Carries cartographic
+#: approval conditions: not redistributed, see docs/DATA_SOURCES.md 3.1.
 PROVINCE_SHP = VECTOR_DIR / "省面.shp"
 
 #: Standard Map of China, approval number GS(2024)0650. NOT redistributed:
