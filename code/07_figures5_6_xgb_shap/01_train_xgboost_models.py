@@ -38,7 +38,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 
 # ── repository configuration ─────────────────────────────────────────
 from pathlib import Path as _Path
-sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
 import config  # noqa: E402
 from statsmodels.nonparametric.smoothers_lowess import lowess
 from scipy.stats import spearmanr

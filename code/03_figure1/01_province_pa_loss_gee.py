@@ -26,14 +26,20 @@
 import ee
 import datetime  # ← 新增：用于生成时间戳
 
+# ── repository configuration ─────────────────────────────────────────
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+import config  # noqa: E402
+
 # ============================================================================
 # 初始化 Earth Engine
 # ============================================================================
 try:
-    ee.Initialize(project='gee-forest-analysis-2025')
+    ee.Initialize(project=config.GEE_PROJECT)
 except Exception:
     ee.Authenticate()
-    ee.Initialize(project='gee-forest-analysis-2025')
+    ee.Initialize(project=config.GEE_PROJECT)
 
 # ============================================================================
 # ★ 新增：生成时间戳，用于导出文件夹和文件名
@@ -99,7 +105,7 @@ china_fc = (
 china_geom = china_fc.geometry()
 
 pa_fc = ee.FeatureCollection(
-    'projects/gee-forest-analysis-2025/assets/china_protectedGBK'
+    config.GEE_PA_ASSET
 )
 
 n_provinces = china_provinces.size().getInfo()

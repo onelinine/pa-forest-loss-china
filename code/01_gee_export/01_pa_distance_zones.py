@@ -10,9 +10,15 @@
 import ee
 from datetime import datetime
 
+# ── repository configuration ─────────────────────────────────────────
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+import config  # noqa: E402
+
 # ─── 初始化 GEE ───────────────────────────────────────────────────────
 try:
-    ee.Initialize(project='gee-forest-analysis-2025')
+    ee.Initialize(project=config.GEE_PROJECT)
 except Exception as e:
     print("GEE 未验证，请先运行 ee.Authenticate()")
     raise e
@@ -21,7 +27,7 @@ SCALE_M   = 1000
 RUN_TS    = datetime.now().strftime('%Y%m%d_%H%M%S')
 
 # ★ 修改点 1：将时间戳直接加到 Asset ID 的末尾，保证每次导出都是全新的文件
-GEE_ASSET = f'projects/gee-forest-analysis-2025/assets/spillover_zone14_1km_{RUN_TS}'
+GEE_ASSET = f'{config.GEE_PROJECT}/assets/spillover_zone14_1km_{RUN_TS}'
 
 ZONE_DEFS = [
     ( 1, 'inside_PA',     0,    0   ),
@@ -43,12 +49,10 @@ ZONE_DEFS = [
 # ─── Step 1: 加载 PA 与【完整的】中国边界 ────────────────────────────
 print('Step 1: loading PA & FULL China boundary...')
 
-pa_fc = ee.FeatureCollection(
-    'projects/gee-forest-analysis-2025/assets/china_protectedGBK'
-)
+pa_fc = ee.FeatureCollection(config.GEE_PA_ASSET)
 
 # ★ 关键修复：不再使用 FAO/GAUL，改为使用你上传的带有完整国界的省级 Shp 资产
-china_fc = ee.FeatureCollection('projects/gee-forest-analysis-2025/assets/china_province_polygon')
+china_fc = ee.FeatureCollection(config.GEE_PROVINCE_ASSET)
 china_geom = china_fc.geometry() # 自动获取所有省份合并后的完整多边形几何
 print('  ok: 完整中国边界加载成功')
 

@@ -105,6 +105,13 @@ GEE_ZONE_ASSET     = f"projects/{GEE_PROJECT}/assets/spillover_zone14_1km"
 GEE_PA_ASSET       = f"projects/{GEE_PROJECT}/assets/china_protectedGBK"
 GEE_PROVINCE_ASSET = f"projects/{GEE_PROJECT}/assets/china_province_polygon"
 
+#: the zone raster the published 2001-2024 annual exports were actually run
+#: against. Step 1 mints a new timestamped asset on every run; this frozen ID
+#: is what steps 2-3 read, and what reproduces the archived tables.
+GEE_ZONE_ASSET_FROZEN = (
+    f"projects/{GEE_PROJECT}/assets/spillover_zone14_1km_20260403_165855"
+)
+
 #: Google Drive folder prefix used for exporting the annual GeoTIFFs
 GDRIVE_EXPORT_FOLDER = "GEE_covariate_tif"
 

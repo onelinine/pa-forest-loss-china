@@ -33,8 +33,14 @@ import ee
 import math
 from datetime import datetime
 
+# ── repository configuration ─────────────────────────────────────────
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))
+import config  # noqa: E402
+
 try:
-    ee.Initialize(project='gee-forest-analysis-2025')
+    ee.Initialize(project=config.GEE_PROJECT)
 except Exception as e:
     print("GEE 未验证，请先运行 ee.Authenticate()")
     raise e
@@ -47,7 +53,7 @@ CRS_EXPORT    = 'EPSG:4326'
 RUN_TS        = datetime.now().strftime('%Y%m%d_%H%M%S')
 GDRIVE_FOLDER = f'GEE_covariate_tif_v493_{RUN_TS}'
 
-GEE_ASSET_ZONE = 'projects/gee-forest-analysis-2025/assets/spillover_zone14_1km_20260403_165855'
+GEE_ASSET_ZONE = config.GEE_ZONE_ASSET_FROZEN
 
 MAX_DIST_M = 250000   # 250km，对应 501 像素内核直径（GEE 上限 512）
 
@@ -178,7 +184,7 @@ def get_static_covariates(china_geom, pa_fc):
 
     # ── 省级行政区 ID ────────────────────────────────────────────────
     province_fc = ee.FeatureCollection(
-        'projects/gee-forest-analysis-2025/assets/china_province_polygon'
+        config.GEE_PROVINCE_ASSET
     )
     province_img = (
         province_fc
@@ -487,9 +493,9 @@ def get_dynamic_covariates(year: int, gfc_img):
 # ══════════════════════════════════════════════════════════════════════
 print('Step 1: 加载基础数据...')
 
-china_fc   = ee.FeatureCollection('projects/gee-forest-analysis-2025/assets/china_province_polygon')
+china_fc   = ee.FeatureCollection(config.GEE_PROVINCE_ASSET)
 china_geom = china_fc.geometry()
-pa_fc      = ee.FeatureCollection('projects/gee-forest-analysis-2025/assets/china_protectedGBK')
+pa_fc      = ee.FeatureCollection(config.GEE_PA_ASSET)
 
 zone_img       = ee.Image(GEE_ASSET_ZONE).rename('zone_id')
 inside_pa_flag = zone_img.eq(1).rename('inside_pa_flag').toByte()
