@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code, please cite the archived release below. If you use the
+  analysis tables, cite the data record as well.
+type: software
+title: >-
+  pa-forest-loss-china: analysis code for forest loss inside and around China's
+  protected areas, 2001-2024
+abstract: >-
+  Code accompanying a study of annual forest loss inside 1,028 nature reserves in
+  mainland China and in twelve 5 km rings extending to 60 km beyond their
+  boundaries, separating loss attributed to logging from loss attributed to
+  wildfire. Covers Google Earth Engine export, feature engineering, coarsened
+  exact matching and propensity-score matching, spatial statistics, XGBoost
+  classifiers and TreeSHAP interpretation.
+version: 1.0.0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/[ORG]/pa-forest-loss-china"
+url: "https://github.com/[ORG]/pa-forest-loss-china"
+keywords:
+  - protected areas
+  - forest loss
+  - leakage
+  - spillover
+  - logging
+  - wildfire
+  - China
+  - Google Earth Engine
+  - propensity score matching
+  - XGBoost
+  - SHAP
+authors:
+  - family-names: Li
+    given-names: Ye
+  - family-names: Gong
+    given-names: Mimi
+  - family-names: Qu
+    given-names: Shen
+  - family-names: She
+    given-names: Yunlei
+  - family-names: Zhang
+    given-names: Meng
+  - family-names: Wang
+    given-names: Guoqiang
+  - family-names: Wang
+    given-names: Qiao
+preferred-citation:
+  type: article
+  title: >-
+    Forest loss is lower inside China's protected areas, but logging- and
+    wildfire-driven loss diverge across 0-60 km boundary buffers
+  authors:
+    - family-names: Li
+      given-names: Ye
+    - family-names: Gong
+      given-names: Mimi
+    - family-names: Qu
+      given-names: Shen
+    - family-names: She
+      given-names: Yunlei
+    - family-names: Zhang
+      given-names: Meng
+    - family-names: Wang
+      given-names: Guoqiang
+    - family-names: Wang
+      given-names: Qiao
+  journal: Earth's Future
+  year: 2026
+  status: submitted
