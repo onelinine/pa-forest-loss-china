@@ -4,6 +4,7 @@ config.py
 # ── data: never committed; archived on Zenodo ────────────────────────
 data/
 out/
+zenodo_staging/
 *.parquet
 *.tif
 *.tiff
