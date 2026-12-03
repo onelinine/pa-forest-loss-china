@@ -29,13 +29,12 @@ REPO = Path(__file__).resolve().parents[1]
 #: (source, destination-inside-record, description)
 #: source paths are relative to --data-root unless they start with "repo:"
 DATASET_FILES = [
-    # The 61-column feature table is NOT deposited: every column is already present in
-    # the 69-column main table below, which is it plus eight province/reserve/zone
-    # columns. See docs/DATA_SOURCES.md 4.1.
-    ("feature_engineering_20260414_103528/ml_features_final_with_province_pa_methodA_20260420_220215.parquet",
+    # Neither the 61-column intermediate table nor the 23 unused columns of the
+    # 69-column master are deposited. See docs/DATA_SOURCES.md 4.1 and 4.2.
+    ("feature_engineering_20260414_103528/ml_features_final_with_province_pa_methodA_46col_20260420_220215.parquet",
      "tables/ml_features_final_with_province_pa_methodA.parquet",
-     "Main analysis table, 41,646,936 rows x 69 columns. Adds province and reserve "
-     "attributes and the per-pixel zone assignment. Input to Figures 3, 5, 6 and S4."),
+     "Analysis table, 41,646,936 rows x 46 columns. The 69-column master minus the 23 "
+     "columns no figure, model or reported number reads. Input to Figures 3, 5, 6 and S4."),
     ("feature_engineering_20260414_103528/causal_matching_pixel_v4_1_20260512_145136/matched_sample_PSM.parquet",
      "matching/matched_sample_PSM.parquet",
      "1:1 nearest-neighbour PSM sample, caliper 0.2 SD of the logit propensity score."),
