@@ -30,8 +30,13 @@ basis for the AGU Data Availability Statement.
 | Variables | dominant driver class per loss pixel, 2001–2024 |
 | Resolution | 1 km |
 | Access | `doi:10.5281/zenodo.15366671`; GEE `projects/landandcarbon/assets/wri_gdm_drivers_forest_loss_1km/v1_2_2001_2024` |
-| Reference | Sims, M., et al. (2025) |
+| Paper | Sims et al. (2025), *Environmental Research Letters* 20(7): 074027, `doi:10.1088/1748-9326/add606` |
 | Status | `cite` |
+
+**Version note.** v1.2 covers 2001–2024 and is the version this study uses. v1.3
+(2001–2025) exists but must not be substituted: the analysis window ends in 2024, and
+swapping in a later version would change the response variable without changing the
+manuscript.
 
 ### 1.3 The 21 predictor variables
 
@@ -111,7 +116,7 @@ files in `data/vector/GS2024_0650/` (`省.shp`, `海上陆地国界线.shp`, `�
 | `ml_features_final_20260414_103528.parquet` | 41.6 M pixel-years × 61 columns | 4.8 GB |
 | `ml_features_final_with_province_pa_methodA_*.parquet` | same, + province / reserve attributes and per-pixel zone assignment (69 columns) — main analysis table | 5.1 GB |
 | `matched_sample_PSM.parquet`, `matched_sample_CEM.parquet` | matched samples behind Figure 3 and Table 1 | 30 MB |
-| `xgb_dirC_v45113_pa_strat_*/` | six trained XGBoost classifiers (All / InsidePA / OutsidePA × logging / wildfire), metrics, SHAP summaries | 454 MB |
+| `xgb_dirC_v45113_pa_strat_*/` | six trained XGBoost classifiers on disk (All / InsidePA / OutsidePA × logging / wildfire). Figures 5–6 use the four InsidePA/OutsidePA classifiers; the pooled `All` pair is retained but not reported in the paper. Metrics and SHAP summaries included | 454 MB |
 | `data_summary/*.csv` | every number plotted in Figures 1–6 | < 100 KB |
 
 Archived on Zenodo: **DOI _to be assigned_**.

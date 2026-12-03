@@ -66,7 +66,8 @@ FEATURE_PARQUET_METHODA = (
 )
 
 #: trained XGBoost classifiers and SHAP summaries (step 7 output).
-#: Six models: {All, InsidePA, OutsidePA} x {logging, wildfire}.
+#: Six models on disk: {All, InsidePA, OutsidePA} x {logging, wildfire}.
+#: Figures 5-6 use the four InsidePA/OutsidePA classifiers; All is not reported.
 XGB_DIR = FEATURE_DIR / "xgb_dirC_v45113_pa_strat_20260512_171134"
 
 #: 96 annual 40-band GeoTIFFs exported from GEE in step 1.

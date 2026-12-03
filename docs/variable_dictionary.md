@@ -122,3 +122,30 @@ dominant class. `driver_no_loss` marks pixels with no loss.
 
 `pa_dist_km_gee` and `pa_dist_km_vec` are two independent implementations of the same
 distance; disagreements between them were used to check the zone assignment.
+
+---
+
+## Model inputs differ from the table
+
+The XGBoost classifiers do **not** use all 69 columns, and they do not use 21 either.
+
+Each classifier takes **23 features**: 21 pixel-level covariates plus two fixed
+effects, a province fixed effect and an elevation-band fixed effect. The elevation band
+is constructed inside the training script and is not stored as a column in the analysis
+table.
+
+The 21 covariates are the model-facing subset of the table; the remaining columns are
+identifiers, response variables, the raw driver probabilities, the reserve attributes,
+and the alternative distance measure, none of which enter the models.
+
+| Used as model input | Not used |
+|---|---|
+| the 21 predictors documented in `metadata/table_S1_covariates.csv` | `longitude`, `latitude`, `year`, `zone_id`, `pixel_province` |
+| province fixed effect | `loss_fraction`, `loss_binary_*` (response) |
+| elevation-band fixed effect (derived) | `prob_*`, `driver_*` (driver definition) |
+| | `pa_*` attributes, `pa_dist_km_vec`, `pa_inside_vec` |
+
+Two covariates that appear in earlier working versions of the analysis — VPD from ERA5
+and ERA5-Land — are **not** among the 21 final predictors. They were explored and
+dropped; no column derived from them remains in the table.
+

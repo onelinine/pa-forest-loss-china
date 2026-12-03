@@ -31,8 +31,9 @@ the 10 GB on the same volume. `--hash` re-reads every byte and takes a few minut
 | `tables/ml_features_final_with_province_pa_methodA.parquet` | 5.0 GB | main analysis table, 41,646,936 × 69 |
 | `matching/matched_sample_PSM.parquet` | 28.4 MB | PSM sample behind Figure 3 and Table 1 |
 | `matching/matched_sample_CEM.parquet` | 532 KB | CEM sample |
-| `xgboost/pixel_level_features.parquet` | 132.3 MB | input to the six classifiers |
-| `xgboost/{All,InsidePA,OutsidePA}/{logging,wildfire}/model_*_final.json` | 22.6 MB | six trained classifiers |
+| `xgboost/pixel_level_features.parquet` | 132.3 MB | input to the classifiers (23 features each) |
+| `xgboost/{InsidePA,OutsidePA}/{logging,wildfire}/model_*_final.json` | 4 models | the four classifiers behind Figures 5–6 |
+| `xgboost/All/{logging,wildfire}/model_*_final.json` | 2 models | pooled-sample pair, retained but not reported in the paper |
 | `xgboost/**/metrics_*.csv`, `cv_*.csv`, `shap_importance_*.csv` | small | cross-validation and SHAP tables |
 | `summary/*.csv` | 9 files | every number plotted in Figures 1–6 |
 | `metadata/table_S1_covariates.csv` | 21 variables + GEE asset IDs |
@@ -73,8 +74,9 @@ already carries `zone_id`, `pa_inside_vec` and `pa_dist_km_vec` for every pixel.
 > socioeconomic predictors, the distance-zone assignment (reserve interior plus twelve
 > 5 km rings), and reserve attributes.
 >
-> Included are the two analysis tables, the PSM and CEM matched samples, the six trained
-> XGBoost classifiers with their cross-validation metrics and SHAP importance tables, and
+> Included are the two analysis tables, the PSM and CEM matched samples, the four
+> XGBoost classifiers behind Figures 5–6 (plus the pooled-sample pair, retained for
+> completeness) with their metrics and SHAP importance tables, and
 > every summary table plotted in the paper. These products reproduce Figures 1–6, Table 1
 > and all supplementary figures together with the accompanying code
 > (github.com/&lt;org&gt;/pa-forest-loss-china).
