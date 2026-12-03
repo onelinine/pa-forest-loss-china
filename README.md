@@ -29,7 +29,8 @@ code/
   08_supplementary/       Figures S4–S7, cumulative-loss check
 data_summary/             the numbers behind every main figure (small CSVs)
 metadata/                 Table S1 covariates with GEE asset IDs; data citations
-docs/                     data sources, variable dictionary
+docs/                     data sources, variable dictionary, deposit and release guides
+tools/make_zenodo_package.py   builds the Zenodo upload tree and checksums
 config.example.py         path configuration template
 requirements.txt          Python 3.12 environment
 ```
@@ -98,6 +99,9 @@ so each one can be re-extracted without contacting the authors.
 |---|---|---|
 | Analysis data | pixel-year tables, matched samples, XGBoost models, SHAP summaries | _to be assigned_ |
 | Software | this repository, tagged release | _to be assigned_ |
+
+Build the data deposit with `python tools/make_zenodo_package.py --data-root <dir> --hash`;
+details in [`docs/ZENODO_UPLOAD.md`](docs/ZENODO_UPLOAD.md).
 
 ---
 

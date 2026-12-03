@@ -67,13 +67,17 @@ Status: `cite`. Formal citations for these are in
 
 **Why restricted.** The distributor's README refers to a `LICENSE` file that is not
 actually present in the distributed archive, so the redistribution terms cannot be
-established from the files we hold. Rather than guess, we do not republish the geometry.
+established from the files we hold. The authors decided not to republish the boundaries
+or any derivative of their geometry.
 
-**What readers get instead.** The reserve attribute table (no geometry) is archived on
-Zenodo, together with the 1 km `zone_id` raster that assigns every analysis pixel to
-either a reserve interior or one of the twelve 5 km rings. Every statistical result in
-the paper can be reproduced from those two products plus the public upstream datasets;
-only re-running step 1 from scratch needs the original boundaries.
+**What readers get instead.** Nothing boundary-derived is required. The archived
+pixel-year table already carries, for every 1 km pixel, its `zone_id` (reserve interior
+or one of the twelve 5 km rings), its `pa_inside_vec` flag, and its `pa_dist_km_vec`
+distance to the nearest boundary. Every statistical result in the paper — Figures 1–6,
+Table 1, all supplementary figures — can therefore be reproduced from the archived table
+plus the public upstream datasets, with no access to the boundary file at all.
+
+Only re-running step 1 (the zone raster itself) needs the original boundaries.
 
 **To reproduce step 1.** Obtain the boundary file from the platform above (or the
 current edition of the national nature-reserve inventory) and point `PA_SHP` in
@@ -99,9 +103,9 @@ files in `data/vector/GS2024_0650/` (`省.shp`, `海上陆地国界线.shp`, `�
 | Product | Content | Size |
 |---|---|---|
 | `ml_features_final_20260414_103528.parquet` | 41.6 M pixel-years × 61 columns | 4.8 GB |
-| `ml_features_final_with_province_pa_methodA_*.parquet` | same, + province / reserve attributes (69 columns) — main analysis table | 5.1 GB |
+| `ml_features_final_with_province_pa_methodA_*.parquet` | same, + province / reserve attributes and per-pixel zone assignment (69 columns) — main analysis table | 5.1 GB |
 | `matched_sample_PSM.parquet`, `matched_sample_CEM.parquet` | matched samples behind Figure 3 and Table 1 | 30 MB |
-| `xgb_dirC_v45113_pa_strat_*/` | four trained XGBoost models (inside/outside × logging/wildfire JSON), metrics, SHAP summaries | 454 MB |
+| `xgb_dirC_v45113_pa_strat_*/` | six trained XGBoost classifiers (All / InsidePA / OutsidePA × logging / wildfire), metrics, SHAP summaries | 454 MB |
 | `data_summary/*.csv` | every number plotted in Figures 1–6 | < 100 KB |
 
 Archived on Zenodo: **DOI _to be assigned_**.

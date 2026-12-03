@@ -65,7 +65,8 @@ FEATURE_PARQUET_METHODA = (
     FEATURE_DIR / "ml_features_final_with_province_pa_methodA_20260420_220215.parquet"
 )
 
-#: trained XGBoost models and SHAP summaries (step 7 output).
+#: trained XGBoost classifiers and SHAP summaries (step 7 output).
+#: Six models: {All, InsidePA, OutsidePA} x {logging, wildfire}.
 XGB_DIR = FEATURE_DIR / "xgb_dirC_v45113_pa_strat_20260512_171134"
 
 #: 96 annual 40-band GeoTIFFs exported from GEE in step 1.
