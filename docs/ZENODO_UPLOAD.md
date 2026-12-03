@@ -79,7 +79,7 @@ already carries `zone_id`, `pa_inside_vec` and `pa_dist_km_vec` for every pixel.
 > completeness) with their metrics and SHAP importance tables, and
 > every summary table plotted in the paper. These products reproduce Figures 1–6, Table 1
 > and all supplementary figures together with the accompanying code
-> (github.com/&lt;org&gt;/pa-forest-loss-china).
+> (github.com/onelinine/pa-forest-loss-china).
 
 **Keywords**
 > protected areas; forest loss; leakage; spillover; logging; wildfire; China; Google
@@ -138,6 +138,6 @@ The two statements should read:
 > including scripts for Google Earth Engine data export, feature engineering, spatial
 > analysis, statistical matching, XGBoost model training, SHAP interpretation and figure
 > generation, is archived at Zenodo (DOI) under the MIT License and developed openly at
-> `https://github.com/<org>/pa-forest-loss-china`. The analyses used Python 3.12 with the
+> `https://github.com/onelinine/pa-forest-loss-china`. The analyses used Python 3.12 with the
 > earthengine-api, pandas, geopandas, scikit-learn, xgboost, shap and matplotlib. Exact
 > package versions are recorded in `requirements-lock.txt` in the repository.

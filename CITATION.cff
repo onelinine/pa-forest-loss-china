@@ -16,8 +16,8 @@ abstract: >-
 version: 1.0.0
 date-released: "2026-12-03"
 license: MIT
-repository-code: "https://github.com/[ORG]/pa-forest-loss-china"
-url: "https://github.com/[ORG]/pa-forest-loss-china"
+repository-code: "https://github.com/onelinine/pa-forest-loss-china"
+url: "https://github.com/onelinine/pa-forest-loss-china"
 keywords:
   - protected areas
   - forest loss

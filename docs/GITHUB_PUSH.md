@@ -1,62 +1,39 @@
 # Publishing the repository to GitHub
 
-The local repository is complete and committed (`b0dfc16`). It was **not** pushed: this
-machine has no `gh` CLI, no GitHub token, and cannot reach `api.github.com`. Run the
-steps below from a machine with network access.
+**Status: published.** <https://github.com/onelinine/pa-forest-loss-china> — public,
+`main` at `7fa6826`, 46 tracked files (~824 KB).
 
-Before anything else, confirm what will be published:
+The repository was created through the GitHub API and pushed from the authors'
+machine on 2026-12-03, using the GitHub credential already stored in Windows
+Credential Manager. `config.py` and all data files are git-ignored, so nothing
+sensitive or oversized went up.
+
+Verify the published state at any time with:
 
 ```bash
-git ls-files | wc -l          # expect 41-44 files
-du -sh --exclude=.git .       # expect ~1.7 MB
+git ls-files | wc -l                                    # 46
 git ls-files | grep -E '\.parquet$|\.tif$|config\.py$'   # must print nothing
-```
-
-`config.py` and all data files are git-ignored. Nothing here needs a secret or a licence
-review before publishing.
-
----
-
-## Option A — with the GitHub CLI (recommended)
-
-```bash
-# install once: winget install GitHub.cli
-gh auth login
-cd "<path>/pa-forest-loss-china"
-
-gh repo create pa-forest-loss-china --public --source=. --remote=origin \
-   --description "Analysis code: forest loss inside and around China's protected areas" \
-   --push
-```
-
-## Option B — plain git
-
-1. Create an empty public repository at <https://github.com/new>.
-   Name: `pa-forest-loss-china`. Do **not** initialise with a README, licence or
-   `.gitignore` — the local repo already has all three.
-2. Then:
-
-```bash
-cd "<path>/pa-forest-loss-china"
-git remote add origin https://github.com/<your-account>/pa-forest-loss-china.git
-git push -u origin main
+git status --porcelain                                   # must be empty
 ```
 
 ---
 
-## After the push
+## Remaining step — mint the software DOI
 
-1. Replace the `<org>` placeholder in `README.md` and `docs/ZENODO_UPLOAD.md` with the
-   real account name, commit, and push again.
-2. Turn on the Zenodo–GitHub integration:
-   - sign in to <https://zenodo.org> with GitHub,
-   - go to *Settings → GitHub*, and flip the switch for `pa-forest-loss-china`;
-   - in GitHub, create a release tagged `v1.0.0`;
-   - Zenodo mints the software DOI. Copy it into `README.md` and into the manuscript's
-     Open Research section.
+The code needs a citable, versioned snapshot. Zenodo mints it from a GitHub release;
+do not upload a zip of the code by hand unless the integration is unavailable.
 
-The release tag is what makes the code citable at an exact commit. Do not upload a zip
-of the code by hand unless the integration is unavailable.
+1. Sign in to <https://zenodo.org> with GitHub.
+2. *Settings → GitHub* → flip the switch for `pa-forest-loss-china`.
+3. In GitHub, create a release tagged `v1.0.0` on `main`.
+4. Zenodo mints the software DOI. Paste it into:
+   - `README.md` — "Outputs archived on Zenodo"
+   - `CITATION.cff` — `identifiers` block
+   - `docs/ZENODO_UPLOAD.md`
+   - the manuscript's **Software Availability Statement**, replacing `[SOFTWARE DOI]`.
+
+The release tag is what makes the code citable at an exact commit; it must exist before
+the DOI means anything.
 
 ---
 
@@ -68,4 +45,4 @@ of the code by hand unless the integration is unavailable.
 | Topics | `protected-areas`, `forest-loss`, `google-earth-engine`, `xgboost`, `shap`, `china` | discoverability |
 | Licence | already in `LICENSE` (MIT) | GitHub detects it |
 | Issues | on | lets readers report broken paths |
-| Citation | add `CITATION.cff` later if the paper is accepted | one-click citation |
+| Citation | `CITATION.cff` already present | one-click citation |
