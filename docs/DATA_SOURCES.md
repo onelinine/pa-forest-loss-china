@@ -146,7 +146,7 @@ published result depends on redistributing the boundary file.
 | `xgb_dirC_v45113_pa_strat_*/` | six trained XGBoost classifiers on disk (All / InsidePA / OutsidePA × logging / wildfire). Figures 5–6 use the four InsidePA/OutsidePA classifiers; the pooled `All` pair is retained but not reported in the paper. Metrics and SHAP summaries included | 454 MB |
 | `data_summary/*.csv` | every number plotted in Figures 1–6 | < 100 KB |
 
-Archived on Zenodo: **DOI _to be assigned_**.
+Archived on Zenodo: **[10.5281/zenodo.24784357](https://doi.org/10.5281/zenodo.24784357)** (published 2026-12-04, 59 files, 3.02 GB).
 
 ### 4.1 The deposited table is a 46-column subset of the 69-column master
 
