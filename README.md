@@ -98,7 +98,7 @@ so each one can be re-extracted without contacting the authors.
 | Record | Contents | DOI |
 |---|---|---|
 | Analysis data | pixel-year tables, matched samples, XGBoost models, SHAP summaries | [10.5281/zenodo.24784357](https://doi.org/10.5281/zenodo.24784357) |
-| Software | this repository, tagged release | _to be assigned_ |
+| Software | this repository, tagged release `v1.0.0` | [10.5281/zenodo.24813904](https://doi.org/10.5281/zenodo.24813904) |
 
 Build the data deposit with `python tools/make_zenodo_package.py --data-root <dir> --hash`;
 details in [`docs/ZENODO_UPLOAD.md`](docs/ZENODO_UPLOAD.md).

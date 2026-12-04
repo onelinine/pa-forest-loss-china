@@ -15,6 +15,13 @@ abstract: >-
   classifiers and TreeSHAP interpretation.
 version: 1.0.0
 date-released: "2026-12-03"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24813904
+    description: Version 1.0.0
+  - type: doi
+    value: 10.5281/zenodo.24813903
+    description: Concept DOI, always resolves to the latest release
 license: MIT
 repository-code: "https://github.com/onelinine/pa-forest-loss-china"
 url: "https://github.com/onelinine/pa-forest-loss-china"
